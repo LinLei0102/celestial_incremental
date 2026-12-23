@@ -597,6 +597,15 @@ await send("Network.setCacheDisabled", { cacheDisabled: true });
 **凡改动 `localization/*.js`，先确认探针读的是新文件再判断效果**，否则会怀疑人生。
 辅助办法：在文件里加 `window.__CI18N_VER = "r26-block"` 之类标记，expr 里读一下就知道。
 
+### 第 33 条：上游剧情「秘密词」从 `????` 改成 `####` 动态扰乱
+
+上游 0d220a5776（`cutscene.js` + `cutsceneNew.js`）把 16 条过场台词里的
+`????` 占位改成 `####`，渲染时按 `#` 个数随机替换成字母数字。词典 exact 键
+必须同步换成 `#`，**译文里的 `#` 段数/长度也要与英文键对齐**（否则扰乱长度不符）。
+保留旧 `?` 键不删，可让词典 A/B 保持 0 回归；死键统计按「translate(K)===K」，
+不受影响。同步时用 `_audit/sync_trees.py` + `sync_pull.py` + `sync_diff_strings.py`
+定位新增英文，再用 `sync_patch.py` 原地改键。
+
 ## 说明
 
 - 本汉化层与原游戏源码解耦，可整体删除（移除上述 `<script>` 行即可回到英文原版）。
